@@ -38,7 +38,7 @@
 
 :root{
   --ivoire:#F0EAE0; --ivoire-clair:#F7F4EE; --ivoire-fonce:#E4DCCF;
-  --encre:#1C1F1E; --encre-doux:#4A4F4D; --titane:#8C9196; --titane-clair:#CFCEC8;
+  --encre:#1C1F1E; --encre-doux:#4A4F4D; --titane:#8C9196; --titane-clair:#CFCEC8; --titane-texte:#5F6466;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;--s9:176px;
   --display:"Newsreader",Georgia,"Times New Roman",serif;
   --texte:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -61,7 +61,7 @@ html[data-lang="en"] .en{display:revert}
 .enveloppe{width:var(--mesure);margin-inline:auto}
 
 .sourcil{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--titane);margin:0 0 var(--s3)}
+  color:var(--titane-texte);margin:0 0 var(--s3)}
 .titre{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4.4vw,3.4rem);
   line-height:1.08;letter-spacing:-.022em;margin:0 0 var(--s4)}
 .titre em{font-style:italic;font-weight:200}
@@ -75,7 +75,7 @@ html[data-lang="en"] .en{display:revert}
 .marque svg{width:18px;height:18px;flex:none}
 .langues{display:flex;align-items:center;gap:var(--s1);font-size:12px}
 .langues button{font:inherit;background:none;border:0;padding:4px 8px;cursor:pointer;
-  color:var(--titane);letter-spacing:.08em;transition:color var(--transition)}
+  color:var(--titane-texte);letter-spacing:.08em;transition:color var(--transition)}
 .langues button:hover{color:var(--encre)}
 .langues button[aria-pressed="true"]{color:var(--encre);text-decoration:underline;text-underline-offset:4px}
 .langues span{color:var(--titane-clair)}
@@ -134,7 +134,7 @@ html[data-lang="en"] .en{display:revert}
 .fait dt{font-weight:500;font-size:15px}
 .fait dd{margin:0;color:var(--encre-doux);font-size:15px}
 .fait.actif dt{color:var(--encre)}
-.fait .maintenant{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--titane);margin-left:10px}
+.fait .maintenant{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--titane-texte);margin-left:10px}
 
 /* Grands mots (familles de service) */
 .zones{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-family:var(--display);
@@ -146,9 +146,9 @@ html[data-lang="en"] .en{display:revert}
 .avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s6) var(--s5)}
 .avis blockquote{font-family:var(--display);font-weight:300;font-size:clamp(1.05rem,1.7vw,1.28rem);
   line-height:1.45;letter-spacing:-.01em}
-.avis figcaption{margin-top:var(--s3);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--titane)}
+.avis figcaption{margin-top:var(--s3);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--titane-texte)}
 .avis figcaption b{display:block;font-weight:500;letter-spacing:.06em;color:var(--encre);margin-bottom:4px}
-.mention{font-size:13px;color:var(--titane);margin-top:var(--s6)}
+.mention{font-size:13px;color:var(--titane-texte);margin-top:var(--s6)}
 .mention a{color:var(--encre-doux);text-decoration:underline;text-underline-offset:3px}
 .mention a:hover{color:var(--encre)}
 
