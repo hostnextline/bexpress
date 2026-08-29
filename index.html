@@ -36,10 +36,10 @@
 
 :root{
   --fond:#EBEAE6; --surface:#F5F4F0; --filet:#D8D6CF;
-  --encre:#16181A; --encre-doux:#44484B; --acier:#70757A;
+  --encre:#16181A; --encre-doux:#44484B; --acier:#5C6166;
   --graphite:#141719; --graphite-2:#1E2226; --graphite-filet:#31363B;
   --sur-graphite:#EDECE8; --sur-graphite-doux:#A7ADB2;
-  --signal:#E8791E; --signal-fonce:#CE6410; --signal-clair:#F59A46;
+  --signal:#E8791E; --signal-fonce:#A24F0D; --signal-clair:#F59A46;
 
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
 
@@ -129,7 +129,7 @@ html[data-lang="en"] .en{display:revert}
 .stat:first-child{border-left:0;padding-left:0}
 .stat .chiffre{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,4.6vw,3.4rem);
   line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat .chiffre em{font-style:normal;color:var(--signal)}
+.stat .chiffre em{font-style:normal;color:var(--signal-fonce)}
 .stat .quoi{margin-top:12px;color:var(--encre-doux);font-size:.98rem;line-height:1.4}
 .stat .quoi a{color:var(--encre-doux);border-bottom:1px solid var(--acier);transition:color var(--t),border-color var(--t)}
 .stat .quoi a:hover{color:var(--signal-fonce);border-color:var(--signal)}
@@ -165,7 +165,7 @@ html[data-lang="en"] .en{display:revert}
 .serv:nth-child(2n){border-right:0}
 .serv:nth-last-child(-n+2){border-bottom:0}
 .serv:hover{background:var(--surface)}
-.serv .no{font-family:var(--display);font-weight:700;color:var(--signal);font-size:.95rem;
+.serv .no{font-family:var(--display);font-weight:700;color:var(--signal-fonce);font-size:.95rem;
   font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .serv h3{font-family:var(--display);font-weight:700;font-size:1.4rem;letter-spacing:-.01em;margin-top:10px}
 .serv ul{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:8px 14px}
@@ -371,7 +371,7 @@ html[data-lang="en"] .en{display:revert}
           <span class="fr">Ce que les clients retiennent revient souvent aux mêmes mots dans leurs avis Google :</span>
           <span class="en">What customers remember tends to come back to the same words in their Google reviews:</span>
         </p>
-        <div class="themes reveler d2" aria-label="Thèmes revenant dans les avis Google">
+        <div class="themes reveler d2" role="group" aria-label="Thèmes revenant dans les avis Google">
           <span class="puce"><span class="fr">Mécanicien honnête</span><span class="en">Honest mechanic</span></span>
           <span class="puce"><span class="fr">Prix juste</span><span class="en">Fair price</span></span>
           <span class="puce"><span class="fr">Rapide</span><span class="en">Fast</span></span>
@@ -445,7 +445,7 @@ html[data-lang="en"] .en{display:revert}
       </div>
       <div class="grille-avis">
         <figure class="avis-carte vedette reveler">
-          <span class="etoiles" aria-label="5 étoiles sur 5">
+          <span class="etoiles" role="img" aria-label="5 étoiles sur 5">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
@@ -457,7 +457,7 @@ html[data-lang="en"] .en{display:revert}
         </figure>
 
         <figure class="avis-carte reveler d1">
-          <span class="etoiles" aria-label="5 étoiles sur 5">
+          <span class="etoiles" role="img" aria-label="5 étoiles sur 5">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
@@ -469,7 +469,7 @@ html[data-lang="en"] .en{display:revert}
         </figure>
 
         <figure class="avis-carte reveler d2">
-          <span class="etoiles" aria-label="5 étoiles sur 5">
+          <span class="etoiles" role="img" aria-label="5 étoiles sur 5">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
