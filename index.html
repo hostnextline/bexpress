@@ -83,7 +83,9 @@ html[data-lang="en"] .en{display:revert}
 /* Hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
 .hero-media{position:absolute;inset:0;z-index:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;object-position:60% 44%}
+.hero-media video{position:absolute;inset:0;opacity:0;transition:opacity 600ms ease}
+.hero-media video.visible{opacity:1}
 .hero-media::after{content:"";position:absolute;inset:0;
   background:linear-gradient(100deg,var(--ivoire) 4%,rgba(240,234,224,.9) 32%,rgba(240,234,224,.34) 60%,rgba(240,234,224,.06) 82%)}
 .hero-contenu{position:relative;z-index:2;padding-block:var(--s8) var(--s7)}
@@ -231,8 +233,10 @@ html[data-lang="en"] .en{display:revert}
 <main id="top">
   <section class="hero">
     <div class="hero-media">
-      <img src="assets/hero.jpg" width="1920" height="1072" fetchpriority="high"
-           alt="Atelier lumineux de B Express : une voiture dans une baie de service claire et ordonnée, à Montréal.">
+      <img src="assets/hero.jpg" width="900" height="1600" fetchpriority="high"
+           alt="L'atelier de B Express au travail : mécanique, freins et carrosserie, à Montréal.">
+      <video id="video-hero" muted loop playsinline preload="none"
+             poster="assets/hero.jpg" data-src="assets/hero.mp4" aria-hidden="true" tabindex="-1"></video>
     </div>
     <div class="enveloppe hero-contenu">
       <p class="sourcil hero-sourcil">
@@ -507,6 +511,21 @@ html[data-lang="en"] .en{display:revert}
     setTimeout(revelerVisible,1200);setTimeout(revelerVisible,3000);
     addEventListener("beforeprint",function(){Array.prototype.forEach.call(cibles,function(el){el.classList.add("vu");});});
   }
+
+  // --- Vidéo du hero (montage) : poster = LCP ; preload=none, dévoilée au 1er
+  // "playing" ; jamais téléchargée en mouvement réduit ni économiseur de données ---
+  var video=document.getElementById("video-hero");
+  function brancherVideo(){
+    if(!video||doux.matches) return;
+    var co=navigator.connection;
+    if(co&&(co.saveData||/(^|-)2g$/.test(co.effectiveType||""))) return;
+    video.src=video.getAttribute("data-src");
+    video.preload="auto";video.load();
+    video.addEventListener("playing",function(){video.classList.add("visible");},{once:true});
+    var p=video.play();if(p&&p.catch)p.catch(function(){video.classList.remove("visible");});
+  }
+  if(document.readyState==="complete")brancherVideo();
+  else addEventListener("load",brancherVideo,{once:true});
 })();
 </script>
 </body>
