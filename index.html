@@ -1,0 +1,677 @@
+<!doctype html>
+<!-- B Express — garage / réparation automobile, Montréal.
+     Site statique autonome. Faits : voir SOURCE-DE-VERITE.md (non publié). -->
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B Express — Garage &amp; réparation auto, Montréal</title>
+<meta name="description" content="Garage de quartier à Montréal : pneus, entretien, diagnostic et réparations majeures au même endroit. Réparé vite, expliqué franchement. (514) 735-6494.">
+<link rel="canonical" href="https://hostnextline.github.io/bexpress/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:site_name" content="B Express">
+<meta property="og:title" content="B Express — Garage & réparation auto, Montréal">
+<meta property="og:description" content="Pneus, entretien, diagnostic et réparations majeures au même endroit. Réparé vite, expliqué franchement.">
+<meta property="og:url" content="https://hostnextline.github.io/bexpress/">
+<meta property="og:image" content="https://hostnextline.github.io/bexpress/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="B Express — atelier de réparation automobile à Montréal">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#141719">
+
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/polices/bricolage.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/polices/hanken.woff2" crossorigin>
+
+<style>
+@font-face{font-family:"Bricolage";font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/polices/bricolage.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken";font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/polices/hanken.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --fond:#EBEAE6; --surface:#F5F4F0; --filet:#D8D6CF;
+  --encre:#16181A; --encre-doux:#44484B; --acier:#70757A;
+  --graphite:#141719; --graphite-2:#1E2226; --graphite-filet:#31363B;
+  --sur-graphite:#EDECE8; --sur-graphite-doux:#A7ADB2;
+  --signal:#E8791E; --signal-fonce:#CE6410; --signal-clair:#F59A46;
+
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+
+  --display:"Bricolage","Segoe UI",system-ui,sans-serif;
+  --corps:"Hanken","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mesure:min(92vw,1200px);
+  --t:220ms cubic-bezier(.2,.6,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--corps);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
+ul{margin:0;padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2.5px solid var(--signal);outline-offset:3px;border-radius:2px}
+.enveloppe{width:var(--mesure);margin-inline:auto}
+.en{display:none}
+html[data-lang="en"] .fr{display:none}
+html[data-lang="en"] .en{display:revert}
+
+/* micro-labels : le "cadran d'instrument" vient d'ici, pas d'une 3e police */
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.surtitre{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  font-variant-numeric:tabular-nums}
+
+/* ---------- En-tête ---------- */
+.entete{position:absolute;top:0;left:0;right:0;z-index:5}
+.entete .enveloppe{display:flex;align-items:center;justify-content:space-between;
+  padding-block:var(--s3)}
+.marque{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.01em;
+  color:var(--sur-graphite);display:inline-flex;align-items:center;gap:10px}
+.marque svg{width:26px;height:26px;display:block}
+.langues{display:flex;align-items:center;gap:8px;color:var(--sur-graphite-doux);font-size:13px;font-weight:600}
+.langues button{background:none;border:0;color:inherit;cursor:pointer;padding:4px 6px;
+  font:inherit;letter-spacing:.06em;border-radius:4px;transition:color var(--t)}
+.langues button[aria-pressed="true"]{color:var(--sur-graphite)}
+.langues button:hover{color:var(--signal-clair)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+  background:var(--graphite)}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.hero-media::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(94deg,rgba(15,17,19,.94) 0%,rgba(15,17,19,.80) 26%,rgba(15,17,19,.42) 50%,rgba(15,17,19,.05) 74%,rgba(15,17,19,.28) 100%),
+    linear-gradient(0deg,rgba(15,17,19,.72) 0%,rgba(15,17,19,0) 42%)}
+.hero-contenu{position:relative;z-index:2;padding-block:var(--s7) clamp(48px,8vh,88px);color:var(--sur-graphite)}
+.hero-sourcil{display:inline-flex;align-items:center;gap:12px;color:var(--sur-graphite-doux);margin-bottom:var(--s4)}
+.dispo{display:inline-flex;align-items:center;gap:8px;color:var(--sur-graphite)}
+.pastille{width:9px;height:9px;border-radius:50%;background:var(--acier);position:relative;flex:0 0 auto}
+.dispo.ouvert .pastille{background:#4ea86a;box-shadow:0 0 0 0 rgba(78,168,106,.55);animation:pulse 2.6s infinite}
+.dispo.ferme .pastille{background:var(--signal)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,168,106,.5)}70%{box-shadow:0 0 0 7px rgba(78,168,106,0)}100%{box-shadow:0 0 0 0 rgba(78,168,106,0)}}
+.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:.98;
+  font-size:clamp(2.9rem,8.2vw,5.6rem);max-width:16ch}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .mot{display:block;animation:monte .9s cubic-bezier(.19,1,.22,1) both}
+.hero h1 .l:nth-child(2) .mot{animation-delay:.12s}
+.hero h1 em{font-style:normal;color:var(--signal)}
+@keyframes monte{from{transform:translateY(102%)}to{transform:translateY(0)}}
+.trait{height:3px;width:0;background:var(--signal);margin:var(--s4) 0 var(--s4);
+  animation:trace 1s cubic-bezier(.19,1,.22,1) .5s both}
+@keyframes trace{to{width:88px}}
+.hero .plomb{font-size:clamp(1.05rem,1.7vw,1.28rem);color:#DCDBD6;max-width:46ch;line-height:1.55}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s5)}
+
+.appel{display:inline-flex;align-items:center;gap:12px;background:var(--signal);color:#1A1206;
+  font-weight:700;font-size:1.05rem;letter-spacing:.005em;padding:17px 26px;border-radius:11px;
+  transition:transform var(--t),background var(--t),box-shadow var(--t);
+  box-shadow:0 1px 0 rgba(0,0,0,.15),0 14px 30px -14px rgba(232,121,30,.7)}
+.appel svg{width:20px;height:20px}
+.appel:hover{background:var(--signal-clair);transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.15),0 20px 38px -14px rgba(232,121,30,.8)}
+.appel:active{transform:translateY(0)}
+.appel .num{font-variant-numeric:tabular-nums}
+.hero-note{color:var(--sur-graphite-doux);font-size:.95rem;max-width:22ch}
+.hero-note strong{color:var(--sur-graphite);font-weight:600}
+
+/* ---------- Bandeau de preuve ---------- */
+.preuve{background:var(--fond);border-bottom:1px solid var(--filet)}
+.preuve .enveloppe{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);
+  padding-block:var(--s6)}
+.stat{padding:0 var(--s3);border-left:1px solid var(--filet)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .chiffre{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,4.6vw,3.4rem);
+  line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .chiffre em{font-style:normal;color:var(--signal)}
+.stat .quoi{margin-top:12px;color:var(--encre-doux);font-size:.98rem;line-height:1.4}
+.stat .quoi a{color:var(--encre-doux);border-bottom:1px solid var(--acier);transition:color var(--t),border-color var(--t)}
+.stat .quoi a:hover{color:var(--signal-fonce);border-color:var(--signal)}
+
+/* ---------- Sections génériques ---------- */
+.section{padding-block:var(--s8)}
+.section--serre{padding-block:var(--s7)}
+.oeil{color:var(--signal-fonce);font-weight:700}
+.tete{max-width:62ch}
+.tete .surtitre{color:var(--signal-fonce);display:block;margin-bottom:var(--s3)}
+.tete h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+  font-size:clamp(2rem,4.4vw,3.1rem)}
+.tete p{margin-top:var(--s3);color:var(--encre-doux);font-size:1.12rem;max-width:52ch}
+
+/* Atelier : bloc éditorial */
+.atelier .enveloppe{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,88px);align-items:start}
+.atelier .lede{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,2.9vw,2.1rem);
+  line-height:1.2;letter-spacing:-.015em}
+.atelier .lede em{font-style:normal;color:var(--signal-fonce)}
+.atelier .colonne p{color:var(--encre-doux);font-size:1.06rem}
+.atelier .colonne p + p{margin-top:var(--s3)}
+.themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--s4)}
+.puce{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--filet);background:var(--surface);
+  border-radius:100px;padding:8px 15px;font-size:.9rem;font-weight:600;color:var(--encre)}
+.puce::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+
+/* Services */
+.services{background:var(--surface);border-block:1px solid var(--filet)}
+.grille-serv{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:var(--s6);
+  border:1px solid var(--filet);border-radius:14px;overflow:hidden;background:var(--fond)}
+.serv{padding:clamp(24px,3vw,40px);border-right:1px solid var(--filet);border-bottom:1px solid var(--filet);
+  position:relative;transition:background var(--t)}
+.serv:nth-child(2n){border-right:0}
+.serv:nth-last-child(-n+2){border-bottom:0}
+.serv:hover{background:var(--surface)}
+.serv .no{font-family:var(--display);font-weight:700;color:var(--signal);font-size:.95rem;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.serv h3{font-family:var(--display);font-weight:700;font-size:1.4rem;letter-spacing:-.01em;margin-top:10px}
+.serv ul{margin-top:var(--s2);display:flex;flex-wrap:wrap;gap:8px 14px}
+.serv li{color:var(--encre-doux);font-size:.98rem;position:relative;padding-left:16px}
+.serv li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--acier)}
+.serv-note{margin-top:var(--s5);color:var(--acier);font-size:.95rem;max-width:60ch}
+
+/* ---------- Avis (bande graphite) ---------- */
+.avis{background:var(--graphite);color:var(--sur-graphite)}
+.avis .tete .surtitre{color:var(--signal-clair)}
+.avis .tete h2{color:var(--sur-graphite)}
+.avis .tete p{color:var(--sur-graphite-doux)}
+.grille-avis{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,2.5vw,32px);margin-top:var(--s6);align-items:stretch}
+.avis-carte{background:var(--graphite-2);border:1px solid var(--graphite-filet);border-radius:16px;
+  padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:var(--s3)}
+.avis-carte.vedette{grid-row:span 2;justify-content:space-between}
+.etoiles{display:inline-flex;gap:3px;color:var(--signal)}
+.etoiles svg{width:18px;height:18px}
+.avis-carte blockquote{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.28}
+.vedette blockquote{font-size:clamp(1.5rem,2.6vw,2rem)}
+.avis-carte:not(.vedette) blockquote{font-size:1.16rem}
+.avis-carte figcaption{display:flex;align-items:center;gap:12px;color:var(--sur-graphite-doux);font-size:.92rem}
+.avis-carte figcaption b{color:var(--sur-graphite);font-weight:600}
+.pastille-init{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,var(--signal),var(--signal-fonce));
+  color:#1A1206;font-family:var(--display);font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.avis-pied{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;
+  margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--graphite-filet);color:var(--sur-graphite-doux);font-size:.95rem}
+.avis-pied a{color:var(--sur-graphite);border-bottom:1px solid var(--graphite-filet);transition:color var(--t),border-color var(--t)}
+.avis-pied a:hover{color:var(--signal-clair);border-color:var(--signal)}
+.gnote{display:inline-flex;align-items:center;gap:10px}
+.gnote b{font-family:var(--display);font-size:1.05rem;color:var(--sur-graphite);font-weight:700}
+
+/* ---------- Adresse / heures ---------- */
+.trouver .enveloppe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.coord dt{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acier);margin-top:var(--s4)}
+.coord dt:first-child{margin-top:0}
+.coord dd{font-size:1.14rem;margin-top:6px}
+.coord dd.grand{font-family:var(--display);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;line-height:1.2}
+.coord a.lien{color:var(--signal-fonce);font-weight:600;border-bottom:1px solid transparent;transition:border-color var(--t)}
+.coord a.lien:hover{border-color:var(--signal)}
+.tel-grand{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.heures{border:1px solid var(--filet);border-radius:14px;overflow:hidden;background:var(--surface)}
+.heures .ligne{display:flex;justify-content:space-between;gap:16px;padding:13px 20px;
+  border-bottom:1px solid var(--filet);font-variant-numeric:tabular-nums}
+.heures .ligne:last-child{border-bottom:0}
+.heures .jour{color:var(--encre-doux)}
+.heures .h{font-weight:600}
+.heures .ligne.actif{background:var(--fond)}
+.heures .ligne.actif .jour{color:var(--encre);font-weight:600}
+.heures .ligne.ferme .h{color:var(--acier);font-weight:500}
+.maintenant{display:inline-block;margin-left:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#1A1206;background:var(--signal);padding:2px 8px;border-radius:100px;vertical-align:middle}
+.carte-cta{margin-top:var(--s4);display:inline-flex;align-items:center;gap:10px;
+  border:1.5px solid var(--encre);color:var(--encre);font-weight:600;padding:13px 22px;border-radius:10px;
+  transition:background var(--t),color var(--t)}
+.carte-cta:hover{background:var(--encre);color:var(--fond)}
+.carte-cta svg{width:18px;height:18px}
+
+/* ---------- Pied ---------- */
+.pied{background:var(--graphite);color:var(--sur-graphite-doux);padding-block:var(--s7) var(--s5)}
+.pied-haut{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s6);align-items:end;
+  padding-bottom:var(--s6);border-bottom:1px solid var(--graphite-filet)}
+.pied .marque{font-size:clamp(2rem,5vw,3rem);color:var(--sur-graphite)}
+.pied .marque svg{width:34px;height:34px}
+.pied-slogan{margin-top:var(--s3);max-width:34ch;color:var(--sur-graphite-doux)}
+.pied-appel{justify-self:end;text-align:right}
+.pied-appel .surtitre{color:var(--sur-graphite-doux);display:block;margin-bottom:12px}
+.pied-appel a{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,2rem);color:var(--sur-graphite);
+  font-variant-numeric:tabular-nums;transition:color var(--t)}
+.pied-appel a:hover{color:var(--signal-clair)}
+.pied-bas{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);justify-content:space-between;
+  padding-top:var(--s4);font-size:.9rem}
+.pied-bas p{color:var(--sur-graphite-doux)}
+.pied-bas .droite{display:flex;gap:var(--s4);flex-wrap:wrap}
+.pied-bas a{color:var(--sur-graphite-doux);border-bottom:1px solid var(--graphite-filet)}
+.pied-bas a:hover{color:var(--signal-clair)}
+
+/* ---------- Révélations ---------- */
+.reveler{opacity:0;transform:translateY(20px);
+  transition:opacity .8s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1)}
+.reveler.vu{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .atelier .enveloppe,.trouver .enveloppe,.pied-haut{grid-template-columns:1fr;gap:var(--s5)}
+  .grille-avis{grid-template-columns:1fr}
+  .avis-carte.vedette{grid-row:auto}
+  .pied-appel{justify-self:start;text-align:left}
+}
+@media (max-width:640px){
+  .preuve .enveloppe{grid-template-columns:1fr;gap:var(--s4)}
+  .stat{border-left:0;border-top:1px solid var(--filet);padding:var(--s3) 0 0}
+  .stat:first-child{border-top:0;padding-top:0}
+  .grille-serv{grid-template-columns:1fr}
+  .serv{border-right:0}
+  .serv:nth-last-child(2){border-bottom:1px solid var(--filet)}
+  .appel{width:100%;justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+  .hero h1 .mot{animation:none;transform:none}
+  .trait{animation:none;width:88px}
+  .reveler{opacity:1;transform:none}
+}
+@media print{
+  .hero{min-height:auto}
+  .hero h1 .mot{animation:none;transform:none}
+  .trait{animation:none;width:88px}
+  .reveler{opacity:1;transform:none}
+  .entete .langues{display:none}
+}
+</style>
+<noscript><style>.reveler{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque" href="#top" aria-label="B Express, retour en haut">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3.4H24L31.2 16 24 28.6H8L0.8 16Z" fill="#E8791E"/><g fill="none" stroke="#141719" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 10.2 15.4 16l-4.8 5.8"/><path d="M17.4 10.2 22.2 16l-4.8 5.8"/></g></svg>
+      B Express
+    </a>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/hero.jpg" width="1920" height="1072" fetchpriority="high"
+           alt="Voiture levée sur un pont élévateur dans l'atelier chaleureux de B Express, à Montréal.">
+    </div>
+    <div class="enveloppe hero-contenu">
+      <p class="hero-sourcil surtitre">
+        <span class="dispo" id="dispo">
+          <span class="pastille" aria-hidden="true"></span>
+          <span id="dispo-txt"><span class="fr">Montréal · 6 jours sur 7</span><span class="en">Montréal · 6 days a week</span></span>
+        </span>
+      </p>
+      <h1>
+        <span class="l"><span class="mot"><span class="fr">Réparé vite.</span><span class="en">Fixed fast.</span></span></span>
+        <span class="l"><span class="mot"><span class="fr">Expliqué <em>franchement</em>.</span><span class="en">Explained <em>straight</em>.</span></span></span>
+      </h1>
+      <div class="trait" aria-hidden="true"></div>
+      <p class="plomb">
+        <span class="fr">Garage de quartier à Montréal. Pneus, entretien, diagnostic et réparations majeures — tout au même endroit, du matin tôt jusqu'en soirée.</span>
+        <span class="en">A neighbourhood garage in Montréal. Tires, maintenance, diagnostics and major repairs — all under one roof, from early morning to evening.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="appel" href="tel:+15147356494">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          <span><span class="fr">Appeler</span><span class="en">Call</span> <span class="num">(514) 735-6494</span></span>
+        </a>
+        <p class="hero-note">
+          <span class="fr">Un appel, un <strong>estimé clair</strong>, puis on répare.</span>
+          <span class="en">One call, a <strong>clear estimate</strong>, then we fix it.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bandeau de preuve -->
+  <section class="preuve" aria-label="En bref">
+    <div class="enveloppe">
+      <div class="stat reveler">
+        <div class="chiffre mono">50</div>
+        <p class="quoi"><span class="fr">avis laissés par des clients sur <a href="https://www.google.com/maps/search/B+Express+8285+Rue+Mayrand+Montreal" target="_blank" rel="noopener">Google</a></span><span class="en">customer reviews left on <a href="https://www.google.com/maps/search/B+Express+8285+Rue+Mayrand+Montreal" target="_blank" rel="noopener">Google</a></span></p>
+      </div>
+      <div class="stat reveler d1">
+        <div class="chiffre mono">6<em>/7</em></div>
+        <p class="quoi"><span class="fr">jours ouverts, jusqu'à 19 h en semaine</span><span class="en">days open, until 7 p.m. on weekdays</span></p>
+      </div>
+      <div class="stat reveler d2">
+        <div class="chiffre">4<em>.</em></div>
+        <p class="quoi"><span class="fr">familles de service réunies sous un même toit</span><span class="en">service families gathered under one roof</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atelier -->
+  <section class="section atelier" aria-labelledby="t-atelier">
+    <div class="enveloppe">
+      <div class="colonne">
+        <p class="surtitre oeil"><span class="fr">L'atelier</span><span class="en">The shop</span></p>
+        <p class="lede reveler" id="t-atelier">
+          <span class="fr">On répare ce qui doit l'être, on vous <em>explique pourquoi</em>, et on vous rend les clés le plus vite possible.</span>
+          <span class="en">We fix what needs fixing, we <em>tell you why</em>, and we get your keys back to you as fast as we can.</span>
+        </p>
+      </div>
+      <div class="colonne">
+        <p class="reveler">
+          <span class="fr">B Express est un garage de quartier au 8285, rue Mayrand, près de Décarie et de la Savane. On y vient pour une chose et son contraire : la vitesse d'un garage qui roule, et le calme d'un mécanicien qui prend le temps de dire les choses telles qu'elles sont.</span>
+          <span class="en">B Express is a neighbourhood garage at 8285 Mayrand, near Décarie and de la Savane. People come for two things at once: the speed of a busy shop, and the calm of a mechanic who takes the time to tell it like it is.</span>
+        </p>
+        <p class="reveler d1">
+          <span class="fr">Ce que les clients retiennent revient souvent aux mêmes mots dans leurs avis Google :</span>
+          <span class="en">What customers remember tends to come back to the same words in their Google reviews:</span>
+        </p>
+        <div class="themes reveler d2" aria-label="Thèmes revenant dans les avis Google">
+          <span class="puce"><span class="fr">Mécanicien honnête</span><span class="en">Honest mechanic</span></span>
+          <span class="puce"><span class="fr">Prix juste</span><span class="en">Fair price</span></span>
+          <span class="puce"><span class="fr">Rapide</span><span class="en">Fast</span></span>
+          <span class="puce"><span class="fr">Accueil chaleureux</span><span class="en">Warm welcome</span></span>
+          <span class="puce"><span class="fr">Compétent</span><span class="en">Competent</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" aria-labelledby="t-serv">
+    <div class="enveloppe">
+      <div class="tete">
+        <span class="surtitre"><span class="fr">Nos services</span><span class="en">Our services</span></span>
+        <h2 id="t-serv" class="reveler"><span class="fr">Quatre familles, un seul garage.</span><span class="en">Four families, one garage.</span></h2>
+        <p class="reveler d1"><span class="fr">Du pneu crevé le samedi à la transmission qui fatigue : vous n'avez pas à courir d'un spécialiste à l'autre.</span><span class="en">From a flat tire on Saturday to a tired transmission: no running from one specialist to the next.</span></p>
+      </div>
+      <div class="grille-serv reveler">
+        <article class="serv">
+          <div class="no mono">01</div>
+          <h3><span class="fr">Pneus</span><span class="en">Tires</span></h3>
+          <ul>
+            <li><span class="fr">Vente &amp; pose</span><span class="en">Sales &amp; mounting</span></li>
+            <li><span class="fr">Permutation &amp; équilibrage</span><span class="en">Rotation &amp; balancing</span></li>
+            <li><span class="fr">Changement saisonnier</span><span class="en">Seasonal change</span></li>
+            <li><span class="fr">Entreposage</span><span class="en">Storage</span></li>
+          </ul>
+        </article>
+        <article class="serv">
+          <div class="no mono">02</div>
+          <h3><span class="fr">Entretien &amp; mécanique</span><span class="en">Maintenance &amp; mechanics</span></h3>
+          <ul>
+            <li><span class="fr">Changement d'huile</span><span class="en">Oil change</span></li>
+            <li><span class="fr">Freins</span><span class="en">Brakes</span></li>
+            <li><span class="fr">Suspension</span><span class="en">Suspension</span></li>
+            <li><span class="fr">Mise au point</span><span class="en">Tune-up</span></li>
+          </ul>
+        </article>
+        <article class="serv">
+          <div class="no mono">03</div>
+          <h3><span class="fr">Diagnostic &amp; réparations majeures</span><span class="en">Diagnostics &amp; major repairs</span></h3>
+          <ul>
+            <li><span class="fr">Diagnostic électronique</span><span class="en">Electronic diagnostics</span></li>
+            <li><span class="fr">Moteur</span><span class="en">Engine</span></li>
+            <li><span class="fr">Transmission</span><span class="en">Transmission</span></li>
+            <li><span class="fr">Embrayage</span><span class="en">Clutch</span></li>
+          </ul>
+        </article>
+        <article class="serv">
+          <div class="no mono">04</div>
+          <h3><span class="fr">Alignement · Climatisation · Échappement</span><span class="en">Alignment · A/C · Exhaust</span></h3>
+          <ul>
+            <li><span class="fr">Alignement des roues</span><span class="en">Wheel alignment</span></li>
+            <li><span class="fr">Climatisation</span><span class="en">Air conditioning</span></li>
+            <li><span class="fr">Silencieux &amp; échappement</span><span class="en">Muffler &amp; exhaust</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="serv-note reveler d1"><span class="fr">Un doute sur ce qu'il faut faire ? Appelez : on regarde, on vous dit ce qui presse et ce qui peut attendre.</span><span class="en">Not sure what's needed? Call: we'll look, and tell you what's urgent and what can wait.</span></p>
+    </div>
+  </section>
+
+  <!-- Avis -->
+  <section class="section avis" aria-labelledby="t-avis">
+    <div class="enveloppe">
+      <div class="tete">
+        <span class="surtitre"><span class="fr">Ce qu'on dit de nous</span><span class="en">What people say</span></span>
+        <h2 id="t-avis" class="reveler"><span class="fr">Des avis réels, publiés sur Google.</span><span class="en">Real reviews, published on Google.</span></h2>
+        <p class="reveler d1"><span class="fr">Repris mot pour mot, sans retouche ni traduction.</span><span class="en">Word for word, unedited and untranslated.</span></p>
+      </div>
+      <div class="grille-avis">
+        <figure class="avis-carte vedette reveler">
+          <span class="etoiles" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+          </span>
+          <blockquote>“I loved the service. The workers were super friendly and the work they did on my car was truly amazing. Thank you for the great job.”</blockquote>
+          <figcaption><span class="pastille-init" aria-hidden="true">A</span><span><b>Anthony El Khoury</b><br><span class="fr">Avis Google · il y a 2 mois</span><span class="en">Google review · 2 months ago</span></span></figcaption>
+        </figure>
+
+        <figure class="avis-carte reveler d1">
+          <span class="etoiles" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+          </span>
+          <blockquote>“It's like ending up with a doctor who actually likes helping people.”</blockquote>
+          <figcaption><span><span class="fr">Extrait mis en avant par Google</span><span class="en">Highlighted by Google</span></span></figcaption>
+        </figure>
+
+        <figure class="avis-carte reveler d2">
+          <span class="etoiles" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+          </span>
+          <blockquote>“Great service, fair price.”</blockquote>
+          <figcaption><span><span class="fr">Extrait mis en avant par Google</span><span class="en">Highlighted by Google</span></span></figcaption>
+        </figure>
+      </div>
+      <div class="avis-pied reveler">
+        <span class="gnote">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EDECE8" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-2 3.2-4.9 3.2-7.9z"/><path fill="#EDECE8" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.7c-1 .7-2.3 1-3.6 1-2.8 0-5.1-1.9-6-4.4H2.3v2.8A11 11 0 0 0 12 23z"/><path fill="#A7ADB2" d="M6 14.3a6.6 6.6 0 0 1 0-4.2V7.3H2.3a11 11 0 0 0 0 9.8z"/><path fill="#A7ADB2" d="M12 5.5c1.6 0 3 .5 4.1 1.6l3.1-3.1A11 11 0 0 0 12 1a11 11 0 0 0-9.7 6l3.6 2.8c.9-2.6 3.2-4.4 6-4.4z"/></svg>
+          <span><b>50</b> <span class="fr">avis publiés sur Google</span><span class="en">reviews published on Google</span></span>
+        </span>
+        <a href="https://www.google.com/maps/search/B+Express+8285+Rue+Mayrand+Montreal" target="_blank" rel="noopener"><span class="fr">Lire tous les avis sur Google →</span><span class="en">Read every review on Google →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adresse / heures -->
+  <section class="section section--serre trouver" aria-labelledby="t-trouver">
+    <div class="enveloppe">
+      <div class="colonne">
+        <span class="surtitre oeil" id="t-trouver"><span class="fr">Nous trouver</span><span class="en">Find us</span></span>
+        <dl class="coord">
+          <dt><span class="fr">Adresse</span><span class="en">Address</span></dt>
+          <dd class="grand">8285, rue Mayrand<br>Montréal, QC H4P 1G4</dd>
+          <dd><a class="lien" href="https://www.google.com/maps/dir/?api=1&destination=8285%20Rue%20Mayrand%2C%20Montr%C3%A9al%2C%20QC%20H4P%201G4" target="_blank" rel="noopener"><span class="fr">Itinéraire →</span><span class="en">Directions →</span></a></dd>
+          <dt><span class="fr">Téléphone</span><span class="en">Phone</span></dt>
+          <dd><a class="tel-grand" href="tel:+15147356494">(514) 735-6494</a></dd>
+          <dt><span class="fr">Quartier</span><span class="en">Area</span></dt>
+          <dd><span class="fr">Côte-des-Neiges, près de Décarie et de la Savane</span><span class="en">Côte-des-Neiges, near Décarie &amp; de la Savane</span></dd>
+        </dl>
+        <a class="carte-cta" href="tel:+15147356494">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+          <span><span class="fr">Appeler le garage</span><span class="en">Call the garage</span></span>
+        </a>
+      </div>
+      <div class="colonne">
+        <span class="surtitre oeil"><span class="fr">Heures d'ouverture</span><span class="en">Opening hours</span></span>
+        <div class="heures mono" id="heures" style="margin-top:var(--s3)">
+          <div class="ligne" data-j="1"><span class="jour"><span class="fr">Lundi</span><span class="en">Monday</span></span><span class="h">8 h 30 – 19 h 00</span></div>
+          <div class="ligne" data-j="2"><span class="jour"><span class="fr">Mardi</span><span class="en">Tuesday</span></span><span class="h">8 h 30 – 19 h 00</span></div>
+          <div class="ligne" data-j="3"><span class="jour"><span class="fr">Mercredi</span><span class="en">Wednesday</span></span><span class="h">8 h 30 – 19 h 00</span></div>
+          <div class="ligne" data-j="4"><span class="jour"><span class="fr">Jeudi</span><span class="en">Thursday</span></span><span class="h">8 h 30 – 19 h 00</span></div>
+          <div class="ligne" data-j="5"><span class="jour"><span class="fr">Vendredi</span><span class="en">Friday</span></span><span class="h">8 h 30 – 19 h 00</span></div>
+          <div class="ligne" data-j="6"><span class="jour"><span class="fr">Samedi</span><span class="en">Saturday</span></span><span class="h">10 h 00 – 18 h 00</span></div>
+          <div class="ligne ferme" data-j="0"><span class="jour"><span class="fr">Dimanche</span><span class="en">Sunday</span></span><span class="h"><span class="fr">Fermé</span><span class="en">Closed</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="enveloppe">
+    <div class="pied-haut">
+      <div>
+        <span class="marque">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3.4H24L31.2 16 24 28.6H8L0.8 16Z" fill="#E8791E"/><g fill="none" stroke="#141719" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 10.2 15.4 16l-4.8 5.8"/><path d="M17.4 10.2 22.2 16l-4.8 5.8"/></g></svg>
+          B Express
+        </span>
+        <p class="pied-slogan"><span class="fr">Le garage de quartier qui va vite et vous parle franchement. Montréal.</span><span class="en">The neighbourhood garage that moves fast and gives it to you straight. Montréal.</span></p>
+      </div>
+      <div class="pied-appel">
+        <span class="surtitre"><span class="fr">Une question ? Un bruit suspect ?</span><span class="en">A question? A strange noise?</span></span>
+        <a href="tel:+15147356494">(514) 735-6494</a>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>© <span id="annee">2026</span> B Express · 8285, rue Mayrand, Montréal, QC H4P 1G4</p>
+      <div class="droite">
+        <p><span class="fr">Aucun cookie, aucun pistage.</span><span class="en">No cookies, no tracking.</span></p>
+        <p><a href="https://www.google.com/maps/search/B+Express+8285+Rue+Mayrand+Montreal" target="_blank" rel="noopener">Google</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AutoRepair",
+  "name":"B Express",
+  "url":"https://hostnextline.github.io/bexpress/",
+  "image":"https://hostnextline.github.io/bexpress/assets/og.jpg",
+  "telephone":"+15147356494",
+  "priceRange":"$$",
+  "address":{"@type":"PostalAddress","streetAddress":"8285 Rue Mayrand","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H4P 1G4","addressCountry":"CA"},
+  "geo":{"@type":"GeoCoordinates","latitude":45.5004791,"longitude":-73.6587031},
+  "areaServed":"Montréal",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"18:00"}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var racine=document.documentElement;
+  var doux=matchMedia("(prefers-reduced-motion: reduce)");
+
+  // --- Bilingue : servi en français, bascule seulement sur choix explicite ---
+  var boutons=document.querySelectorAll("[data-set-lang]");
+  function poserLangue(code,memoriser){
+    racine.setAttribute("data-lang",code);
+    racine.setAttribute("lang",code==="en"?"en":"fr");
+    Array.prototype.forEach.call(boutons,function(b){
+      b.setAttribute("aria-pressed",String(b.getAttribute("data-set-lang")===code));
+    });
+    majDispo();
+    if(memoriser){try{localStorage.setItem("langue",code);}catch(e){}}
+  }
+  Array.prototype.forEach.call(boutons,function(b){
+    b.addEventListener("click",function(){poserLangue(b.getAttribute("data-set-lang"),true);});
+  });
+  try{var memo=localStorage.getItem("langue");if(memo==="en"||memo==="fr")poserLangue(memo,false);}catch(e){}
+
+  var an=document.getElementById("annee");if(an)an.textContent=new Date().getFullYear();
+
+  // --- Ouvert / Fermé en heure de Montréal, calculé sur les heures réelles ---
+  var HEURES={0:null,1:[510,1140],2:[510,1140],3:[510,1140],4:[510,1140],5:[510,1140],6:[600,1080]};
+  function montrealNow(){
+    var parts=new Date().toLocaleString("en-US",{timeZone:"America/Toronto",hour:"2-digit",minute:"2-digit",hour12:false}).split(":");
+    var jourTxt=new Date().toLocaleString("en-US",{timeZone:"America/Toronto",weekday:"short"});
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    return {j:map[jourTxt],min:parseInt(parts[0],10)*60+parseInt(parts[1],10)};
+  }
+  function heureFr(m){var h=Math.floor(m/60),mm=m%60;return h+" h"+(mm?(" "+(mm<10?"0":"")+mm):"");}
+  function heureEn(m){var h=Math.floor(m/60),mm=m%60;var ap=h>=12?"p.m.":"a.m.";var h12=((h+11)%12)+1;return h12+(mm?":"+(mm<10?"0":"")+mm:"")+" "+ap;}
+  var JOURS_FR=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  var JOURS_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function prochaineOuverture(now){
+    for(var i=0;i<8;i++){
+      var j=(now.j+i)%7;var plage=HEURES[j];if(!plage)continue;
+      if(i===0){
+        if(now.min<plage[0]) return {fr:"à "+heureFr(plage[0]),en:"at "+heureEn(plage[0])};
+        continue;
+      }
+      if(i===1) return {fr:"demain à "+heureFr(plage[0]),en:"tomorrow at "+heureEn(plage[0])};
+      return {fr:JOURS_FR[j]+" à "+heureFr(plage[0]),en:JOURS_EN[j]+" at "+heureEn(plage[0])};
+    }
+    return {fr:"bientôt",en:"soon"};
+  }
+  function majDispo(){
+    var el=document.getElementById("dispo");if(!el)return;
+    var now=montrealNow();var plage=HEURES[now.j];
+    var ouvert=!!(plage&&now.min>=plage[0]&&now.min<plage[1]);
+    var en=racine.getAttribute("data-lang")==="en";
+    var txt=document.getElementById("dispo-txt");
+    el.classList.remove("ouvert","ferme");el.classList.add(ouvert?"ouvert":"ferme");
+    if(ouvert){
+      txt.textContent=en?("Open now · until "+heureEn(plage[1])):("Ouvert · jusqu'à "+heureFr(plage[1]));
+    }else{
+      var pk=prochaineOuverture(now);
+      txt.textContent=en?("Closed · opens "+pk.en):("Fermé · ouvre "+pk.fr);
+    }
+  }
+  // marquer le jour courant dans le tableau des heures
+  (function(){
+    var now=montrealNow();
+    var lignes=document.querySelectorAll("#heures .ligne");
+    Array.prototype.forEach.call(lignes,function(l){
+      if(parseInt(l.getAttribute("data-j"),10)===now.j){
+        l.classList.add("actif");
+        var plage=HEURES[now.j];
+        if(plage&&now.min>=plage[0]&&now.min<plage[1]){
+          var h=l.querySelector(".h");
+          if(h){var b=document.createElement("span");b.className="maintenant";
+            b.textContent=(racine.getAttribute("data-lang")==="en"?"Open":"Ouvert");h.appendChild(b);}
+        }
+      }
+    });
+  })();
+  majDispo();
+  setInterval(majDispo,60000);
+
+  // --- Révélations : filet ciblé pour ne jamais laisser la page vide ---
+  var cibles=document.querySelectorAll(".reveler");
+  function revelerVisible(){
+    var h=window.innerHeight||document.documentElement.clientHeight;
+    Array.prototype.forEach.call(cibles,function(el){
+      if(el.classList.contains("vu"))return;
+      var r=el.getBoundingClientRect();
+      if(r.top<h&&r.bottom>0)el.classList.add("vu");
+    });
+  }
+  if(doux.matches||!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(cibles,function(el){el.classList.add("vu");});
+  }else{
+    var obs=new IntersectionObserver(function(entrees){
+      entrees.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vu");obs.unobserve(e.target);}});
+    },{rootMargin:"0px 0px -10% 0px",threshold:.08});
+    Array.prototype.forEach.call(cibles,function(el){obs.observe(el);});
+    setTimeout(revelerVisible,1200);
+    setTimeout(revelerVisible,3000);
+    addEventListener("beforeprint",function(){Array.prototype.forEach.call(cibles,function(el){el.classList.add("vu");});});
+  }
+})();
+</script>
+</body>
+</html>
